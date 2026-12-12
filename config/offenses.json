@@ -1,0 +1,40 @@
+{
+  "$comment": "Shared offense definitions. The pipeline uses `match` to classify NYPD complaint records; the web app uses `groups`, `categories`, `tags` and `presets` for filters and labels. Rules are checked in order and the first match wins.",
+  "premises": ["TRANSIT - NYC SUBWAY"],
+  "groups": [
+    { "id": "violent", "label": "Violent crime" },
+    { "id": "theft", "label": "Theft from a person" },
+    { "id": "harassment", "label": "Harassment" }
+  ],
+  "categories": [
+    { "id": "murder", "label": "Murder", "group": "violent", "tier": 1,
+      "match": { "ofns": ["MURDER & NON-NEGL. MANSLAUGHTER"] } },
+    { "id": "rape", "label": "Rape", "group": "violent", "tier": 1,
+      "match": { "ofns": ["RAPE"] } },
+    { "id": "felony_assault", "label": "Felony assault", "group": "violent", "tier": 1,
+      "match": { "ofns": ["FELONY ASSAULT"] } },
+    { "id": "robbery", "label": "Robbery", "group": "violent", "tier": 1,
+      "match": { "ofns": ["ROBBERY"] } },
+    { "id": "sex_crimes", "label": "Sex crimes", "group": "violent", "tier": 2,
+      "match": { "ofns": ["SEX CRIMES"] } },
+    { "id": "assault_3", "label": "Misdemeanor assault", "group": "violent", "tier": 2,
+      "match": { "ofns": ["ASSAULT 3 & RELATED OFFENSES"] } },
+    { "id": "person_other", "label": "Other offenses against the person", "group": "violent", "tier": 2,
+      "match": { "ofns": ["OFFENSES AGAINST THE PERSON", "KIDNAPPING & RELATED OFFENSES", "KIDNAPPING", "HOMICIDE-NEGLIGENT,UNCLASSIFIE"] } },
+    { "id": "theft_person", "label": "Theft from a person", "group": "theft", "tier": 3,
+      "match": { "ofns": ["GRAND LARCENY", "PETIT LARCENY"], "pd_contains": ["FROM PERSON", "PERSON,NECK CHAI"] } },
+    { "id": "jostling", "label": "Jostling (pickpocketing)", "group": "theft", "tier": 3,
+      "match": { "ofns": ["JOSTLING"] } },
+    { "id": "harassment", "label": "Harassment", "group": "harassment", "tier": 3,
+      "match": { "ofns": ["HARRASSMENT 2"] } }
+  ],
+  "tags": [
+    { "id": "phone", "label": "Phones & electronics",
+      "description": "Snatches and robberies of phones and other personal electronic devices. Older records may use broader descriptions, so counts before about 2015 understate this.",
+      "match": { "pd_contains": ["PERSONAL ELECTRONIC DEVICE"] } }
+  ],
+  "presets": [
+    { "id": "default", "label": "Violent + theft from a person", "groups": ["violent", "theft"] },
+    { "id": "violent", "label": "Violent only", "groups": ["violent"] }
+  ]
+}

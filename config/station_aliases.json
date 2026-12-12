@@ -1,0 +1,84 @@
+{
+  "$comment": "NYPD station names that don't match a current MTA stop name (renamed, merged or old names). Each value lists MTA stop names, optionally as 'Stop name|ROUTE' to pick one line. An empty list marks names that are not a station (district offices, missing names); those records are left off the map.",
+  "aliases": {
+    "149 ST.-GRAND CONCOURSE": [
+      "149 St-Hostos"
+    ],
+    "149 ST-GRAND CONCOURSE": [
+      "149 St-Hostos"
+    ],
+    "BROADWAY-EAST NEW YORK": [
+      "Broadway Junction"
+    ],
+    "BROADWAY-EASTERN PKWY": [
+      "Broadway Junction"
+    ],
+    "PACIFIC STREET": [
+      "Atlantic Av-Barclays Ctr"
+    ],
+    "BROADWAY/NASSAU": [
+      "Fulton St|A"
+    ],
+    "110 ST.-CENTRAL PARK NORTH": [
+      "110 St-Malcolm X Plaza"
+    ],
+    "110 ST-CENTRAL PARK NORTH": [
+      "110 St-Malcolm X Plaza"
+    ],
+    "EAST 177 ST.-PARKCHESTER": [
+      "Parkchester"
+    ],
+    "EAST 177 ST-PARKCHESTER": [
+      "Parkchester"
+    ],
+    "200 ST.-DYCKMAN ST.": [
+      "Dyckman St|A"
+    ],
+    "200 ST-DYCKMAN ST": [
+      "Dyckman St|A"
+    ],
+    "WILLETS POINT-SHEA STADIUM": [
+      "Mets-Willets Point"
+    ],
+    "WILLETS POINT-CITI FIELD": [
+      "Mets-Willets Point"
+    ],
+    "23 STREET-ELY AVENUE": [
+      "Court Sq-23 St"
+    ],
+    "CHRISTOPHER ST.-SHERIDAN SQ.": [
+      "Christopher St-Stonewall"
+    ],
+    "CHRISTOPHER ST-SHERIDAN SQ": [
+      "Christopher St-Stonewall"
+    ],
+    "45 ROAD-COURT HOUSE SQUARE": [
+      "Court Sq|7"
+    ],
+    "238 ST.-NEREID AVE.": [
+      "Nereid Av"
+    ],
+    "238 ST-NEREID AVE": [
+      "Nereid Av"
+    ],
+    "111 ST-ROOSEVELT AVE": [
+      "111 St|7"
+    ],
+    "57 STREET - 6 AVE": [
+      "57 St|M"
+    ],
+    "(null)": [],
+    "": [],
+    "OFF-SYSTEM": []
+  },
+  "notStationPatterns": [
+    "^DISTRICT \\d+ OFFICE$"
+  ],
+  "opened": {
+    "$comment": "Stations opened after 2006. Records dated earlier are never assigned to them.",
+    "72 St|Q": "2017-01-01",
+    "86 St|Q": "2017-01-01",
+    "96 St|Q": "2017-01-01",
+    "34 St-Hudson Yards": "2015-09-13"
+  }
+}
